@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meus Projetos</title>
+<style>
+  :root {
+    --roxo: #B79CF2;
+    --roxo-forte: #8E6BE0;
+    --texto: #2B2340;
+    --fraco: #7C6FA0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(160deg, #F4EEFF 0%, #EDE4FF 45%, #FAF7FF 100%);
+    color: var(--texto);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 32px 16px 48px; }
+  h1 { font-size: 34px; margin: 0 0 6px; letter-spacing: -0.5px; }
+  .sub { color: var(--fraco); margin: 0 0 24px; font-size: 15px; }
+  .glass {
+    background: rgba(255,255,255,0.72);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.95);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.9), 0 10px 30px rgba(142,107,224,0.22);
+    border-radius: 22px;
+  }
+  .painel { padding: 20px; margin-bottom: 20px; }
+  .metricas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
+  .metrica { text-align: center; padding: 12px 6px; border-radius: 16px; background: rgba(255,255,255,0.7); }
+  .metrica b { display: block; font-size: 26px; color: var(--roxo-forte); }
+  .metrica span { font-size: 13px; color: var(--fraco); }
+  .barra { height: 12px; border-radius: 999px; background: #EDE4FF; overflow: hidden; box-shadow: inset 0 1px 2px rgba(142,107,224,0.2); }
+  .barra > div { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--roxo), var(--roxo-forte)); box-shadow: 0 0 12px var(--roxo); transition: width .3s ease; }
+  .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .filtros button {
+    border: none; cursor: pointer; font: inherit; font-size: 14px;
+    padding: 8px 14px; border-radius: 999px; color: var(--roxo-forte);
+    background: rgba(255,255,255,0.75);
+  }
+  .filtros button.ativo { background: linear-gradient(145deg, var(--roxo), var(--roxo-forte)); color: #fff; box-shadow: 0 0 14px rgba(183,156,242,0.7); }
+  .lista { display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 24px; background: linear-gradient(160deg, #F4EEFF 0%, #EDE4FF 45%, #FAF7FF 100%); }
+  .card {
+    display: flex; align-items: center; gap: 18px;
+    padding: 18px 20px; border-radius: 20px; cursor: pointer;
+    background: rgba(255,255,255,0.72);
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.95);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.9), 0 10px 30px rgba(142,107,224,0.22);
+    transition: transform .15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .card:active { transform: scale(0.985); }
+  .caixa {
+    flex: 0 0 auto; width: 46px; height: 46px; border-radius: 14px;
+    border: 2.5px solid var(--roxo);
+    background: rgba(255,255,255,0.9);
+    box-shadow: 0 0 10px rgba(183,156,242,0.45);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 26px; font-weight: 700;
+    transition: all .2s ease;
+  }
+  .card.feito .caixa {
+    border-color: var(--roxo-forte);
+    background: linear-gradient(145deg, var(--roxo), var(--roxo-forte));
+    box-shadow: 0 0 16px var(--roxo);
+  }
+  .info { flex: 1 1 auto; min-width: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; font-size: 13px; color: var(--fraco); }
+  .tag { color: var(--roxo-forte); background: #F1EAFF; padding: 2px 10px; border-radius: 999px; }
+  .titulo { font-size: 17px; font-weight: 500; line-height: 1.35; }
+  .card.feito .titulo { color: var(--fraco); text-decoration: line-through; }
+  .rodape { text-align: center; color: var(--fraco); font-size: 13px; margin-top: 18px; }
+  @media (max-width: 480px) {
+    h1 { font-size: 28px; }
+    .metricas { grid-template-columns: repeat(2, 1fr); }
+    .card { gap: 14px; padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Meus Projetos</h1>
+  <p class="sub">Toque no quadradinho para marcar o que você já está fazendo ou já concluiu.</p>
+
+  <div class="glass painel">
+    <div class="metricas">
+      <div class="metrica"><b id="m-total">0</b><span>Projetos</span></div>
+      <div class="metrica"><b id="m-pend">0</b><span>Pendentes</span></div>
+      <div class="metrica"><b id="m-feitos">0</b><span>Marcados</span></div>
+      <div class="metrica"><b id="m-pct">0%</b><span>Progresso</span></div>
+    </div>
+    <div class="barra"><div id="barra"></div></div>
+  </div>
+
+  <div class="filtros">
+    <button data-f="todos" class="ativo">Todos</button>
+    <button data-f="pendentes">Pendentes</button>
+    <button data-f="marcados">Marcados</button>
+  </div>
+
+  <div class="lista" id="lista"></div>
+  <p class="rodape">As marcações ficam salvas neste aparelho e neste navegador.</p>
+</div>
+
+<script>
+  var projetos = [
+    { id: "p1", n: 1, titulo: "Criar uma equipe de bots para o projeto de grupos de ofertas", area: "Bots" },
+    { id: "p2", n: 2, titulo: "Fazer engenharia reversa no LIA para tirar nosso campus do antigo", area: "Sistemas" },
+    { id: "p3", n: 3, titulo: "Estudar o Claude para ver como fazer edição automática no YouTube da Rafa", area: "Estudo" },
+    { id: "p4", n: 4, titulo: "Instalar, entender e estudar o Rea Vídeos para modelar vídeos do TikTok", area: "Vídeos" },
+    { id: "p5", n: 5, titulo: "Criar uma equipe de bots específicos para TikTok Shop", area: "Bots" },
+    { id: "p6", n: 6, titulo: "Criar um projeto de low ticket", area: "Negócio" },
+    { id: "p7", n: 7, titulo: "Projeto de Facebook dark", area: "Facebook" },
+    { id: "p8", n: 8, titulo: "Criar um canal dark no YouTube", area: "YouTube" }
+  ];
+  var CHAVE = "moyses-projetos-marcados";
+  var marcados = {};
+  try { marcados = JSON.parse(localStorage.getItem(CHAVE) || "{}") || {}; } catch (e) { marcados = {}; }
+  var filtro = "todos";
+
+  function salvar() {
+    try { localStorage.setItem(CHAVE, JSON.stringify(marcados)); } catch (e) {}
+  }
+
+  function render() {
+    var total = projetos.length;
+    var feitos = projetos.filter(function (p) { return marcados[p.id]; }).length;
+    var pct = total ? Math.round(feitos / total * 100) : 0;
+    document.getElementById("m-total").textContent = total;
+    document.getElementById("m-pend").textContent = total - feitos;
+    document.getElementById("m-feitos").textContent = feitos;
+    document.getElementById("m-pct").textContent = pct + "%";
+    document.getElementById("barra").style.width = pct + "%";
+
+    var lista = document.getElementById("lista");
+    lista.innerHTML = "";
+    projetos.forEach(function (p) {
+      var feito = !!marcados[p.id];
+      if (filtro === "pendentes" && feito) return;
+      if (filtro === "marcados" && !feito) return;
+      var card = document.createElement("div");
+      card.className = "card glass" + (feito ? " feito" : "");
+      card.setAttribute("role", "checkbox");
+      card.setAttribute("aria-checked", feito ? "true" : "false");
+      card.tabIndex = 0;
+      card.innerHTML =
+        '<div class="caixa">' + (feito ? "✓" : "") + '</div>' +
+        '<div class="info">' +
+          '<div class="meta"><span>Projeto ' + p.n + '</span><span class="tag">' + p.area + '</span></div>' +
+          '<div class="titulo"></div>' +
+        '</div>';
+      card.querySelector(".titulo").textContent = p.titulo;
+      function alternar() {
+        if (marcados[p.id]) delete marcados[p.id]; else marcados[p.id] = true;
+        salvar();
+        render();
+      }
+      card.addEventListener("click", alternar);
+      card.addEventListener("keydown", function (e) {
+        if (e.key === " " || e.key === "Enter") { e.preventDefault(); alternar(); }
+      });
+      lista.appendChild(card);
+    });
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".filtros button"), function (b) {
+    b.addEventListener("click", function () {
+      filtro = b.getAttribute("data-f");
+      Array.prototype.forEach.call(document.querySelectorAll(".filtros button"), function (x) { x.classList.remove("ativo"); });
+      b.classList.add("ativo");
+      render();
+    });
+  });
+
+  render();
+</script>
+</body>
+</html>
